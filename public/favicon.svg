@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="18" fill="#1F7A3A"/>
+  <circle cx="32" cy="34" r="19" fill="#34B35A"/>
+  <circle cx="32" cy="34" r="14.5" fill="#F1FAF3"/>
+  <text x="32" y="40.5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800" fill="#1F7A3A">₹</text>
+  <path d="M33 14c4-7 13-7 15-4-2 5-8 8-15 4Z" fill="#3DDC6E"/>
+  <path d="M32 15c-2-5-8-6-11-3 2 4 6 6 11 3Z" fill="#9AEFB3"/>
+</svg>

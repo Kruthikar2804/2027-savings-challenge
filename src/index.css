@@ -1,0 +1,274 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =========================================================================
+   PACHAI GREEN DESIGN SYSTEM — Single source of truth for all colors
+   Light mode: fresh green & white | Dark mode: vivid green & deep black
+   Zero pink or purple anywhere.
+   ========================================================================= */
+:root {
+  --bg: #ffffff;
+  --surface: #f1faf3;
+  --surface-elevated: #ffffff;
+  --surface-hover: #e3f5e7;
+  --primary: #1f7a3a;
+  --primary-hover: #18622e;
+  --primary-text: #ffffff;
+  --accent: #34b35a;
+  --accent-soft: #d9f3e0;
+  --border: #cdebd5;
+  --border-strong: #8fcb9f;
+  --text: #10261a;
+  --text-muted: #40634e;
+  --gold: #d99b1c;
+  --gold-soft: #fdf4d9;
+  --gold-border: #edd38b;
+  --danger: #b54708;
+  --danger-bg: #fef3eb;
+  --danger-border: #f3c4a2;
+  --shadow-soft: 0 4px 20px -4px rgba(16, 38, 26, 0.08), 0 1px 4px -1px rgba(16, 38, 26, 0.05);
+  --shadow-card: 0 8px 28px -8px rgba(31, 122, 58, 0.14), 0 2px 6px -2px rgba(16, 38, 26, 0.05);
+  --focus-ring: rgba(52, 179, 90, 0.48);
+  --jar-glass: rgba(255, 255, 255, 0.72);
+  --jar-outline: #1f7a3a;
+  --piggy-body: #d7f2de;
+  --piggy-body-dark: #9ed9af;
+  --piggy-snout: #b5e7c2;
+  --piggy-stroke: #1f7a3a;
+}
+
+.dark {
+  --bg: #050805;
+  --surface: #0e1610;
+  --surface-elevated: #121c14;
+  --surface-hover: #17271b;
+  --primary: #3ddc6e;
+  --primary-hover: #57e583;
+  --primary-text: #050805;
+  --accent: #3ddc6e;
+  --accent-soft: #132d1b;
+  --border: #1e3a27;
+  --border-strong: #2f5e3e;
+  --text: #eaf7ee;
+  --text-muted: #9bc0a7;
+  --gold: #f0bc47;
+  --gold-soft: #261e0c;
+  --gold-border: #594417;
+  --danger: #f59b5c;
+  --danger-bg: #26150a;
+  --danger-border: #5c3216;
+  --shadow-soft: 0 6px 24px -6px rgba(0, 0, 0, 0.55), 0 1px 4px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 10px 32px -10px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(61, 220, 110, 0.06);
+  --focus-ring: rgba(61, 220, 110, 0.5);
+  --jar-glass: rgba(14, 22, 16, 0.65);
+  --jar-outline: #3ddc6e;
+  --piggy-body: #183421;
+  --piggy-body-dark: #255735;
+  --piggy-snout: #224d30;
+  --piggy-stroke: #3ddc6e;
+}
+
+@theme inline {
+  --font-sans: "Nunito", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-hover: var(--surface-hover);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-text: var(--primary-text);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-border: var(--gold-border);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-danger-border: var(--danger-border);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    color: var(--text);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--text);
+    overflow-x: clip;
+    background-image:
+      radial-gradient(circle at 8% 4%, var(--accent-soft) 0%, transparent 28%),
+      radial-gradient(circle at 92% 10%, var(--surface) 0%, transparent 32%);
+    background-attachment: fixed;
+  }
+
+  * {
+    border-color: var(--border);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px var(--focus-ring);
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.card-surface {
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+
+.card-soft {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+
+.card-hero {
+  background: linear-gradient(155deg, var(--surface-elevated) 0%, var(--surface) 100%);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+/* Cute subtle animations — fully disabled under prefers-reduced-motion */
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0.88);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.03);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes cell-save {
+  0% {
+    transform: scale(0.92);
+  }
+  55% {
+    transform: scale(1.09);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes highlight-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 3px var(--gold), 0 0 0 7px var(--focus-ring);
+  }
+  50% {
+    box-shadow: 0 0 0 4px var(--accent), 0 0 0 9px var(--gold-soft);
+  }
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(340px) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 4.2s ease-in-out infinite;
+}
+
+.animate-pop-in {
+  animation: pop-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-cell-save {
+  animation: cell-save 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-highlight-pulse {
+  animation: highlight-pulse 1s ease-in-out 3;
+  z-index: 10;
+  position: relative;
+}
+
+.animate-confetti {
+  animation: confetti-fall 2.6s linear infinite;
+}
+
+/* Exact 10-column grid guaranteed on every screen size including 360px */
+.savings-grid-10 {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 0.2rem;
+}
+
+@media (min-width: 420px) {
+  .savings-grid-10 {
+    gap: 0.3rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .savings-grid-10 {
+    gap: 0.45rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .savings-grid-10 {
+    gap: 0.55rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
